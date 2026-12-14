@@ -1,4 +1,4 @@
-# Things to Do
+# Things TODO APP
 
 A lightweight to-do list app that runs directly in your browser. Add tasks, mark them complete, filter the list, and clear completed tasks when you're done.
 
