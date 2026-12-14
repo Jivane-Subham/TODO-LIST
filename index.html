@@ -42,6 +42,7 @@
       font-weight: 750;
       letter-spacing: .14em;
       text-transform: uppercase;
+      animation: rise-in .45s .04s both;
     }
 
     h1 {
@@ -51,12 +52,14 @@
       font-weight: 500;
       letter-spacing: -.05em;
       line-height: 1;
+      animation: rise-in .5s .1s both;
     }
 
     .subtitle {
       margin: 14px 0 30px;
       color: var(--muted);
       font-size: 1rem;
+      animation: rise-in .45s .17s both;
     }
 
     .panel {
@@ -65,6 +68,7 @@
       border-radius: 18px;
       background: rgba(255, 255, 255, .88);
       box-shadow: 0 18px 55px rgba(48, 52, 39, .07);
+      animation: rise-in .5s .24s both;
     }
 
     form {
@@ -85,6 +89,7 @@
       outline: none;
       background: #fbfbf9;
       color: inherit;
+      transition: border-color .2s, box-shadow .2s;
     }
 
     #task-input:focus {
@@ -134,13 +139,17 @@
       border-radius: 8px;
       color: var(--muted);
       font-size: .84rem;
+      transition: background .16s, color .16s, transform .16s;
     }
 
-    .filter:hover { background: #f5f5f1; }
+    .filter:hover { background: #f5f5f1; transform: translateY(-1px); }
     .filter[aria-pressed="true"] { background: #edf0e9; color: #354a30; font-weight: 650; }
 
     .count, .clear-button { color: var(--muted); font-size: .82rem; }
-    .clear-button { padding: 6px 0; }
+    .clear-button {
+      padding: 6px 0;
+      transition: color .16s;
+    }
     .clear-button:hover { color: #9b443d; }
 
     #task-list {
@@ -168,6 +177,8 @@
       accent-color: var(--green);
       cursor: pointer;
     }
+
+    .task-checkbox:checked { animation: check-pop .24s ease-out; }
 
     .task-text {
       flex: 1;
@@ -200,6 +211,8 @@
       text-align: center;
     }
 
+    #empty-state:not([hidden]) { animation: rise-in .3s ease-out both; }
+
     .empty-icon {
       display: grid;
       width: 46px;
@@ -220,6 +233,7 @@
       color: #96998f;
       font-size: .8rem;
       text-align: center;
+      animation: rise-in .4s .32s both;
     }
 
     button:focus-visible {
@@ -228,8 +242,17 @@
     }
 
     @keyframes appear {
-      from { opacity: 0; transform: translateY(4px); }
+      from { opacity: 0; transform: translateY(7px) scale(.99); }
       to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes rise-in {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes check-pop {
+      50% { transform: scale(1.2); }
     }
 
     @media (max-width: 480px) {
